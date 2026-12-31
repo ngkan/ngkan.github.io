@@ -1,0 +1,11 @@
+{
+  "name": "ngkan-me",
+  "compatibility_date": "2026-12-17",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
