@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const dishes = (await getCollection('cooking', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Cooking" description="Cooking photos and recipes by Khanh Nguyen.">
+  <section class="section-page">
+    <header class="page-header">
+      <h1>Cooking</h1>
+      <p class="page-subtitle">
+        Also on{' '}
+        <a href="https://www.instagram.com/cooking.with.kan/" target="_blank" rel="noopener noreferrer">@cooking.with.kan</a>.
+      </p>
+    </header>
+
+    {dishes.length > 0 ? (
+      <div class="media-grid breakout">
+        {dishes.map((dish) => (
+          <a class="media-card" href={`/cooking/${dish.id}/`}>
+            {dish.data.image ? (
+              <Image class="media-card__img" src={dish.data.image} width={720} alt={dish.data.title} />
+            ) : (
+              <div class="media-card__placeholder">No photo yet</div>
+            )}
+            <div class="media-card__body">
+              <h2 class="media-card__title">{dish.data.title}</h2>
+              {dish.data.note && <p class="media-card__note">{dish.data.note}</p>}
+              <div class="media-card__meta">
+                <span>{dish.data.tags.slice(0, 2).join(', ') || 'cooking'}</span>
+                <time datetime={dish.data.date.toISOString().slice(0, 10)}>
+                  {dish.data.date.toISOString().slice(0, 7)}
+                </time>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">Nothing plated yet.</p>
+    )}
+  </section>
+</BaseLayout>

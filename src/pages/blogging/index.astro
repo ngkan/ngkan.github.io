@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blogging', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Blogging" description="Technical notes and blog posts by Khanh Nguyen.">
+  <section class="section-page">
+    <header class="page-header">
+      <h1>Blogging</h1>
+    </header>
+    {posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-row">
+            <time class="post-date" datetime={post.data.date.toISOString().slice(0, 10)}>
+              {post.data.date.toISOString().slice(0, 10)}
+            </time>
+            <a class="post-title" href={`/blogging/${post.id}/`}>{post.data.title}</a>
+            {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">Nothing published here yet.</p>
+    )}
+  </section>
+</BaseLayout>

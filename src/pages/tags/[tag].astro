@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const blogging = await getCollection('blogging', ({ data }) => !data.draft);
+  const all = blogging.map((p) => ({ ...p, url: `/blogging/${p.id}/` }));
+  const uniqueTags = [...new Set(all.flatMap((p) => p.data.tags))];
+
+  return uniqueTags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: all
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+  <section class="section-page">
+    <header class="page-header">
+      <h1>#{tag}</h1>
+    </header>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-row">
+          <time class="post-date" datetime={post.data.date.toISOString().slice(0, 10)}>
+            {post.data.date.toISOString().slice(0, 10)}
+          </time>
+          <a class="post-title" href={post.url}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

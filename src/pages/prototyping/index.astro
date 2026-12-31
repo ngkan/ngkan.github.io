@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const items = (await getCollection('prototyping', ({ data }) => !data.draft)).sort(
+  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0)
+);
+---
+
+<BaseLayout title="Prototyping" description="Projects and experiments by Khanh Nguyen.">
+  <section class="section-page">
+    <header class="page-header">
+      <h1>Prototyping</h1>
+    </header>
+    {items.length > 0 ? (
+      <div class="proto-list">
+        {items.map((item) => (
+          <article class="proto-item">
+            <div class="proto-head">
+              <a class="proto-title" href={`/prototyping/${item.id}/`}>{item.data.title}</a>
+              {item.data.date && (
+                <time class="proto-date" datetime={item.data.date.toISOString().slice(0, 10)}>
+                  {item.data.date.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })}
+                </time>
+              )}
+            </div>
+            {item.data.description && <p class="proto-desc">{item.data.description}</p>}
+            {item.data.projectURL && (
+              <div class="proto-links">
+                <a href={item.data.projectURL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">Nothing published here yet.</p>
+    )}
+  </section>
+</BaseLayout>

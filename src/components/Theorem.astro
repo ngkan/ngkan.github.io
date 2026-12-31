@@ -1,0 +1,12 @@
+---
+interface Props {
+  label?: string;
+  title?: string;
+}
+const { label = 'Theorem', title } = Astro.props;
+---
+
+<div class="callout-theorem">
+  <div class="callout-theorem__label">{label}{title ? ` · ${title}` : ''}</div>
+  <div class="callout-theorem__body"><slot /></div>
+</div>

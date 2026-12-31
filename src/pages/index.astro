@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import profilePhoto from '../assets/budapest.jpg';
+---
+
+<BaseLayout>
+  <section class="home-hero">
+    <Image class="home-hero__avatar" src={profilePhoto} width={176} height={176} alt={SITE.author} />
+    <div class="home-hero__bio">
+      <h1 class="home-hero__title">Khanh.me</h1>
+      <p>
+        All vibes (and algorithms)
+      </p>
+    </div>
+  </section>
+
+  <nav class="home-list" aria-label="Explore the site">
+    {SITE.nav.map((item) => (
+      <a class="home-list__row" href={item.href}>
+        <span class="home-list__title">{item.label}</span>
+      </a>
+    ))}
+  </nav>
+</BaseLayout>

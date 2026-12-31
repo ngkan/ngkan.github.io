@@ -1,0 +1,45 @@
+# Add photos to src/assets/snapping/ (subfolders allowed) and list them here
+# in the order you want them displayed.
+#
+# Fields:
+#   id: unique slug (required)
+#   image: relative path to image (required)
+#   title: photo title (required)
+#   location: place name (optional)
+#   date: YYYY-MM-DD (optional)
+#   caption: short note (optional)
+#   camera: camera model (optional)
+
+- id: budapest-parliament-night
+  image: ./PXL_20261226_200010108.jpg
+  title: Parliament Across the Danube
+  location: Budapest
+  date: 2026-12-26
+  camera: Pixel 8 Pro
+
+- id: alpine-trail-2026
+  image: ./PXL_20260509_114941195.jpg
+  title: Trail Above the Lake
+  date: 2026-05-09
+  camera: Pixel 8 Pro
+
+- id: grenoble-bastille-cable-car
+  image: ./PXL_20260408_172032818.jpg
+  title: Les Bulles over the Isère
+  location: Grenoble
+  date: 2026-04-08
+  camera: Pixel 8 Pro
+
+- id: grenoble-jardin-de-ville
+  image: ./PXL_20260408_091342232.jpg
+  title: Jardin de Ville
+  location: Grenoble
+  date: 2026-04-08
+  camera: Pixel 8 Pro
+
+- id: bnf-salle-ovale
+  image: ./PXL_20250713_090319716.jpg
+  title: Salle Ovale, BnF Richelieu
+  location: Paris
+  date: 2025-07-13
+  camera: Pixel 8 Pro

@@ -1,7 +1,7 @@
-# Hugo build output and generated resources
-/public/
-/resources/_gen/
-/.hugo_build.lock
+# Astro build output & dependencies
+/dist/
+/node_modules/
+/.astro/
 
-# macOS metadata
+# OS metadata
 .DS_Store

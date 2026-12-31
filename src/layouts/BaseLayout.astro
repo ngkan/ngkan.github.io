@@ -1,0 +1,67 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { SITE } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE.title}` : SITE.title;
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😎</text></svg>"
+    />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/index.xml" />
+  </head>
+  <body>
+    <div class="shell">
+      {!isHome && (
+        <header class="site-header">
+          <a class="site-brand" href="/">{SITE.author}</a>
+          <nav class="site-nav" aria-label="Primary">
+            {SITE.nav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(item.href);
+              return (
+                <a
+                  href={item.href}
+                  class:list={[{ 'is-active': active }]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+        </header>
+      )}
+
+      <main id="main-content" class="site-main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          {SITE.socials.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+          ))}
+          <a href="/index.xml">RSS</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

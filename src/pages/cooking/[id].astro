@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const dishes = await getCollection('cooking', ({ data }) => !data.draft);
+  return dishes.map((dish) => ({
+    params: { id: dish.id },
+    props: { dish },
+  }));
+}
+
+const { dish } = Astro.props;
+const { Content } = await render(dish);
+const formattedDate = dish.data.date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={dish.data.title} description={dish.data.note}>
+  <article class="article">
+    <header class="article-header">
+      <h1>{dish.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={dish.data.date.toISOString().slice(0, 10)}>{formattedDate}</time>
+        {dish.data.tags.length > 0 && <span>{dish.data.tags.join(', ')}</span>}
+        <a href="/cooking/">← Cooking</a>
+      </div>
+    </header>
+
+    {dish.data.image && (
+      <div class="prose" style="margin-bottom: 1.5rem;">
+        <Image src={dish.data.image} width={960} alt={dish.data.title} />
+      </div>
+    )}
+
+    <div class="prose article-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

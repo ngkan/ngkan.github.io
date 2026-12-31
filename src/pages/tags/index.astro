@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const blogging = await getCollection('blogging', ({ data }) => !data.draft);
+const counts = new Map<string, number>();
+
+for (const post of blogging) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+
+const tags = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
+---
+
+<BaseLayout title="Tags">
+  <section class="section-page">
+    <header class="page-header">
+      <h1>Tags</h1>
+    </header>
+    {tags.length > 0 ? (
+      <ul class="terms-list">
+        {tags.map(([tag, count]) => (
+          <li>
+            <a href={`/tags/${tag}/`}>#{tag}</a>
+            <span class="term-count">{count}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">No tags yet.</p>
+    )}
+  </section>
+</BaseLayout>
